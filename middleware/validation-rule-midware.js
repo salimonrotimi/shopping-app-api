@@ -3,8 +3,8 @@ const { validationResult } = require("express-validator");
 // validationResult() extracts validation error from the request "req" object.
 
 const validationRuleMiddleware = (req, res, next) => {
-  const errors = validationResult(req); // the "errors" variable is populated by the errors
-  // generated in the express-validator "body()" function in validation-rule.jsx file for the
+  const errors = validationResult(req); // the "errors" variable is automatically populated by the errors
+  // generated in the express-validator "body()" function in validation-rule-admin.jsx file for the
   // request "req".
 
   if (!errors.isEmpty()) {

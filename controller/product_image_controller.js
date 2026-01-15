@@ -7,19 +7,20 @@ const sharp = require("sharp");
 
 // Convert each of the resulting image "item" to object and target the "product_image" for conversion
 // to base64 string so that it can be automatically read by the <img> tag at the frontend
-function productImageConverter(imageList) {
-  const imageData = imageList.map((item) => {
-    const itemObject = item.toObject();
+function productImageConverter(resultList) {
+  const imageData = resultList.map((eachItem) => {
+    const eachItemObject = eachItem.toObject(); // converts each item in the array of objects to "object"
 
-    if (itemObject.product_image && itemObject.image_content_type) {
-      const base64Image = itemObject.product_image.toString("base64");
-      // pass the coverted base64 string back to the "itemObject.product_image" as a data format
-      itemObject.product_image = `data:${itemObject.image_content_type};base64,${base64Image}`;
+    if (eachItemObject.product_image && eachItemObject.image_content_type) {
+      // Convert "product_image" which was previously stored as "buffer" in the database to base64 "string"
+      const base64Image = eachItemObject.product_image.toString("base64");
+      // pass the coverted base64 string back to the "eachItemObjectt.product_image" as a "data" format
+      eachItemObject.product_image = `data:${eachItemObject.image_content_type};base64,${base64Image}`;
     }
-    return itemObject;
+    return eachItemObject;
   });
 
-  return imageData;
+  return imageData; // is the resulting "array/list of object" obtained after the .map() function finished
 }
 
 // UPLOAD PRODUCT:

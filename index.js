@@ -34,7 +34,7 @@ app.use(
     contentSecurityPolicy: false,
     crossOriginEmbedderPolicy: false,
   })
-); // app.use(helmet());   // or simply use this
+); //app.use(helmet()); // or simply use this
 
 app.use(xss());
 app.use(expressMongoSanitize());

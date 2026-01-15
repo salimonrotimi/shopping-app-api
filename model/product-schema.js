@@ -14,7 +14,7 @@ const productSchema = mongoose.Schema({
     enum: {
       values: ["men", "women", "kids", "couples"],
       message:
-        "{VALUE} is does not match any of the categories: men, women, kids, couples",
+        "{VALUE} does not match any of the categories: men, women, kids, couples.",
     },
   },
   new_price: {

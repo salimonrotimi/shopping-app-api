@@ -13,19 +13,19 @@ const mongoose = require("mongoose");
 // 3. Specify the "name" of the database to be created in the free cluster in the ".env" file, then
 //    write the "connection" code and the "schema-model" to  create the database and its collection
 //    (i.e. similar to table in sql)
-const dbconnect = async () => {
-  try {
-    const result = await mongoose.connect(process.env.DB_CONNECTION_URI, {
-      dbName: process.env.DB_NAME,
-      useNewUrlParser: true,
-      useUnifiedTopology: true,
-    });
+const dbconnect = async() => {
+    try {
+        const result = await mongoose.connect(process.env.DB_CONNECTION_URI, {
+            dbName: process.env.DB_NAME,
+            useNewUrlParser: true,
+            useUnifiedTopology: true,
+        });
 
-    if (result) console.log("MongoDB connection successful.");
-    else console.log("MongoDB connection failed.");
-  } catch (err) {
-    console.error("Error connecting to MongoDB. ");
-  }
+        if (result) console.log("MongoDB connection successful.");
+        else console.log("MongoDB connection failed.");
+    } catch (err) {
+        console.error("Error connecting to MongoDB. " + err);
+    }
 };
 
 module.exports = dbconnect;
