@@ -14,17 +14,20 @@ const mongoose = require("mongoose");
 //    write the "connection" code and the "schema-model" to  create the database and its collection
 //    (i.e. similar to table in sql)
 const dbconnect = async() => {
-    try {
-        const result = await mongoose.connect(process.env.DB_CONNECTION_URI, {
-            dbName: process.env.DB_NAME,
-            useNewUrlParser: true,
-            useUnifiedTopology: true,
-        });
+    if (mongoose.connection.readyState >= 1) {
+      console.log("MongoDB already connected.");
+      return;
+    }
 
-        if (result) console.log("MongoDB connection successful.");
-        else console.log("MongoDB connection failed.");
+    try {
+      const result = await mongoose.connect(process.env.DB_CONNECTION_URI, {
+        dbName: process.env.DB_NAME,
+      });
+
+      if (result) console.log("MongoDB connection successful.");
+      else console.log("MongoDB connection failed.");
     } catch (err) {
-        console.error("Error connecting to MongoDB. " + err);
+      console.error("Error connecting to MongoDB. " + err);
     }
 };
 

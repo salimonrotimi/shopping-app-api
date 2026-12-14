@@ -35,12 +35,13 @@ router
 router
   .route("/register")
   .post(registerValidationRules(), validationRuleMiddleware, registerAdmin);
+
 router
   .route("/change-password")
   .post(
     forgotPasswordValidationRules(),
     validationRuleMiddleware,
-    changePassword
+    changePassword,
   );
 
 router
@@ -49,7 +50,7 @@ router
     loginRateLimit,
     loginValidationRules(),
     validationRuleMiddleware,
-    loginAdmin
+    loginAdmin,
   );
 
 router.route("/logout").post(logout); // same as  router.post('/logout', logout)

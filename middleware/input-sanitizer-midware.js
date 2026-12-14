@@ -7,15 +7,15 @@ const { sanitizeObject } = require("../server-secure/input-sanitizer");
 // "sanitizeObject()" calls or make use of the "sanitizeInput()" in its function body.
 const sanitizeRequest = (req, res, next) => {
   if (req.body && Object.keys(req.body).length > 0) {
-    req.body = sanitizeObject(req.body);
+      req.body = sanitizeObject(req.body);
   }
 
   if (req.params && Object.keys(req.params).length > 0) {
-    req.params = sanitizeObject(req.params);
+      req.params = sanitizeObject(req.params);
   }
 
   if (req.query && Object.keys(req.query).length > 0) {
-    req.query = sanitizeObject(req.query);
+      req.query = sanitizeObject(req.query);
   }
 
   next();

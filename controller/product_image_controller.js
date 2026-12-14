@@ -92,7 +92,7 @@ const getAllProducts = async (req, res) => {
     const results = await ProductSchemaModel.find({})
       .select(
         // "_id" is selected in MongoDB by default, "-_id" means dont select "_id"
-        "-_id product_id product_title category old_price new_price product_image image_content_type"
+        "-_id product_id product_title category old_price new_price product_image image_content_type",
       )
       .sort({
         upload_date: -1, // -1 means sort order from the last to the first
@@ -121,7 +121,7 @@ const getAllProducts = async (req, res) => {
 const getNewStocks = async (req, res) => {
   try {
     const results = await ProductSchemaModel.find({}).select(
-      "-_id product_id product_title category old_price new_price product_image image_content_type"
+      "-_id product_id product_title category old_price new_price product_image image_content_type",
     );
 
     if (!results) {
@@ -158,7 +158,7 @@ const getNewStocks = async (req, res) => {
 const getCommonAmongWomen = async (req, res) => {
   try {
     const results = await ProductSchemaModel.find({ category: "women" }).select(
-      "-_id product_id product_title category old_price new_price product_image image_content_type"
+      "-_id product_id product_title category old_price new_price product_image image_content_type",
     );
 
     if (!results) {
@@ -197,7 +197,7 @@ const getProductById = async (req, res) => {
     const result = await ProductSchemaModel.findOne({
       product_id: req.params.id, // id is passed from params field and declared in "routes" folder files
     }).select(
-      "product_id product_title category old_price new_price product_image image_content_type"
+      "product_id product_title category old_price new_price product_image image_content_type",
     );
     // OR const result = await ProductSchemaModel.findById(req.params.product_id).select("...");
 
@@ -272,7 +272,7 @@ const updateProduct = async (req, res) => {
         product_id: req.params.id,
       },
       updateProductDetails,
-      { new: true, runValidators: true }
+      { new: true, runValidators: true },
     );
     // OR const result = await ProductSchemaModel.findByIdAndUpdate(req.params.id, updateProductDetails, { new: true, runValidators: true });
 
