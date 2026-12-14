@@ -51,7 +51,7 @@ const userSchema = new mongoose.Schema({
 // Combining the two parts together gives beauty@gmail.com, beauty_angel@yahoo.co.uk, etc.
 
 // Schema middleware to hash the "password" field in the data that will be processed by the schema.
-// It is applied when the .save() and .create() method of the database query are used
+// It is applied when the .save() and .create() method of the database query are used.
 userSchema.pre("save", async function(next) {
     if (this.isModified("password")) {
         try {

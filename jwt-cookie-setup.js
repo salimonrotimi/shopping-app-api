@@ -12,11 +12,11 @@ const setTokenCookies = (res, accessTk, refreshTk) => {
   // Access token in HttpOnly Cookie. Expires in 7 days
   res.cookie("refreshjwt", refreshTk, {
     httpOnly: true,
-    secure: process.env.NODE_ENV === "production",
+    secure: process.env.NODE_ENV === "production", // i.e. true
     sameSite: process.env.NODE_ENV === "production" ? "none" : "lax",
     maxAge: 7 * 24 * 60 * 60 * 1000, // Expiry date: 7 days in milliseconds
     domain: process.env.NODE_ENV === "production" ? undefined : undefined, // let browser set domain
   });
-};;
+};;;
 
 module.exports = { setTokenCookies };
