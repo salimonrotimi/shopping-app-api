@@ -1,5 +1,8 @@
 require("dotenv").config(); //OR require('dotenv/config')
 const mongoose = require("mongoose");
+const dns = require("dns");
+
+dns.setServers(["8.8.8.8", "1.1.1.1"]);
 
 // TO CREATE A DATABASE AND CONNECT TO IT
 // 1. Login to MOngoDB Atlas and create a free CLUSTER or choose an existing free cluster.
@@ -13,22 +16,22 @@ const mongoose = require("mongoose");
 // 3. Specify the "name" of the database to be created in the free cluster in the ".env" file, then
 //    write the "connection" code and the "schema-model" to  create the database and its collection
 //    (i.e. similar to table in sql)
-const dbconnect = async() => {
-    if (mongoose.connection.readyState >= 1) {
-      console.log("MongoDB already connected.");
-      return;
-    }
+const dbconnect = async () => {
+  if (mongoose.connection.readyState >= 1) {
+    console.log("MongoDB already connected.");
+    return;
+  }
 
-    try {
-      const result = await mongoose.connect(process.env.DB_CONNECTION_URI, {
-        dbName: process.env.DB_NAME,
-      });
+  try {
+    const result = await mongoose.connect(process.env.DB_CONNECTION_URI, {
+      dbName: process.env.DB_NAME,
+    });
 
-      if (result) console.log("MongoDB connection successful.");
-      else console.log("MongoDB connection failed.");
-    } catch (err) {
-      console.error("Error connecting to MongoDB. " + err);
-    }
+    if (result) console.log("MongoDB connection successful.");
+    else console.log("MongoDB connection failed.");
+  } catch (err) {
+    console.error("Error connecting to MongoDB. " + err);
+  }
 };
 
 module.exports = dbconnect;
