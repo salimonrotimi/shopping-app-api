@@ -24,16 +24,16 @@ const requestSanitizer = require("./middleware/input-sanitizer-midware"); // san
 // ENVIROMENT VARIABLES
 const port = process.env.PORT || 4000;
 const myAllowedOrigins = [
-  "https://myshopper.onrender.com",
-  "https://admin-myshopper.onrender.com",
+    "https://myshopper.onrender.com",
+    "https://admin-myshopper.onrender.com",
 ]; // || process.env.ALLOWED_ORIGINS.split(",");
 
 // MIDDLEWARES
 app.use(
-  helmet({
-    contentSecurityPolicy: false,
-    crossOriginEmbedderPolicy: false,
-  })
+    helmet({
+        contentSecurityPolicy: false,
+        crossOriginEmbedderPolicy: false,
+    }),
 ); //app.use(helmet()); // or simply use this
 
 app.use(xss());
@@ -41,32 +41,32 @@ app.use(expressMongoSanitize());
 app.use(cookieParser());
 
 app.use(
-  cors({
-    origin: myAllowedOrigins,
-    credentials: true, // this allows cookies to be sent.
-    // // The following properties are optional.
-    methods: ["GET", "POST", "PUT", "DELETE", "OPTIONS"], // the methods allowed.
-    // By default, the allowed "methods" are ['GET', 'POST', 'PUT', 'PATCH', 'DELETE', 'HEAD']
-    allowedHeaders: [
-      "Content-Type",
-      "Authorization",
-      "X-Token-Refresh-Required", // set-up in "check-access-jwt-refresh.js" file
-      "Accept",
-      "Origin",
-    ], // Default "allowedHeaders" are ["Content-Type", "Authorization"]
-    exposedHeaders: ["Set-Cookie"], // allows client (i.e. browser) to read 'Set-Cookie' header.
-    optionsSuccessStatus: 200, // Default is 204, which is not supported by older browsers.
-    preflightContinue: false, // Default is "false".
-  })
+    cors({
+        origin: myAllowedOrigins,
+        credentials: true, // this allows cookies to be sent.
+        // // The following properties are optional.
+        methods: ["GET", "POST", "PUT", "DELETE", "OPTIONS"], // the methods allowed.
+        // By default, the allowed "methods" are ['GET', 'POST', 'PUT', 'PATCH', 'DELETE', 'HEAD']
+        allowedHeaders: [
+            "Content-Type",
+            "Authorization",
+            "X-Token-Refresh-Required", // set-up in "check-access-jwt-refresh.js" file
+            "Accept",
+            "Origin",
+        ], // Default "allowedHeaders" are ["Content-Type", "Authorization"]
+        exposedHeaders: ["Set-Cookie"], // allows client (i.e. browser) to read 'Set-Cookie' header.
+        optionsSuccessStatus: 200, // Default is 204, which is not supported by older browsers.
+        preflightContinue: false, // Default is "false".
+    }),
 );
 
 // The general rate limit
 app.use(
-  rateLimit({
-    windowMs: 15 * 60 * 1000, // 15 minutes in window milliseconds
-    max: 50, // limit each IP to 50 requests per windowMs
-    message: "Too many requests attempts, please try again later",
-  })
+    rateLimit({
+        windowMs: 15 * 60 * 1000, // 15 minutes in window milliseconds
+        max: 50, // limit each IP to 50 requests per windowMs
+        message: "Too many requests attempts, please try again later",
+    }),
 );
 
 app.use(requestSanitizer); // sanitizes user's input
@@ -86,5 +86,5 @@ app.use("/api/admin", adminRoute); // the route becomes http://localhost:4000/ap
 
 // listens for the database connection before starting the server.
 mongoose.connection.once("open", () => {
-  app.listen(port, () => console.log(`Server listening at port ${port}.`));
+    app.listen(port, () => console.log(`Server listening at port ${port}.`));
 });
